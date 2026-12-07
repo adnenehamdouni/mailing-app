@@ -8,7 +8,9 @@ class MailService {
   MailService._();
   static final instance = MailService._();
 
-  final _store = const FlutterSecureStorage();
+  final _store = const FlutterSecureStorage(
+    mOptions: MacOsOptions(useDataProtectionKeyChain: false),
+  );
   core.MailAccount? account;
   String? _password;
   em.ImapClient? _imap;
