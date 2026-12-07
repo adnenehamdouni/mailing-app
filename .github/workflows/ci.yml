@@ -44,15 +44,16 @@ jobs:
             git commit -m "chore: dossiers de plateforme Flutter [skip ci]" || true
             git push origin HEAD:main || echo PUSH_MAIN_FAILED >> /tmp/rep/create.txt
           fi
-      - name: Publier le rapport (branche ci-report)
+      - name: Publier le rapport (dossier ci/ sur main)
         if: always()
         run: |
           git config user.name "aubade-ci"; git config user.email "ci@users.noreply.github.com"
-          SHA=$(git rev-parse --short HEAD)
-          git checkout --orphan ci-report-tmp
-          git rm -rf . > /dev/null 2>&1 || true
-          cp /tmp/rep/*.txt . 2>/dev/null || true
-          echo "$SHA" > sha.txt; date -u > date.txt
-          git add -A
-          git commit -m "report $SHA"
-          git push -f origin HEAD:ci-report
+          mkdir -p ci
+          cp /tmp/rep/*.txt ci/ 2>/dev/null || true
+          git rev-parse --short HEAD > ci/sha.txt
+          date -u > ci/date.txt
+          git add -A ci
+          git commit -m "ci: rapport [skip ci]" || true
+          git fetch origin main
+          git rebase origin/main || true
+          git push origin HEAD:main
