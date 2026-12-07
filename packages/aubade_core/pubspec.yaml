@@ -1,0 +1,6 @@
+name: aubade_core
+description: Moteur métier pur Dart d'Aubade Mail (fils, règles, snooze, modèles, détection d'usurpation). Aucune dépendance.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.4.0

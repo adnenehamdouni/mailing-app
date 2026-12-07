@@ -1,0 +1,58 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ci
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Core (Dart pur)
+        run: |
+          mkdir -p /tmp/rep
+          cd packages/aubade_core
+          (dart pub get && dart analyze && dart run test/run_tests.dart) > /tmp/rep/core.txt 2>&1 && echo CORE_OK >> /tmp/rep/core.txt || echo CORE_FAILED >> /tmp/rep/core.txt
+      - name: Plateformes Flutter (créées une seule fois)
+        run: |
+          cd apps/aubade
+          if [ ! -d android ]; then
+            cp -r lib /tmp/lib_bak && cp -r test /tmp/test_bak && cp pubspec.yaml /tmp/pubspec_bak
+            flutter create --platforms=android,ios,macos --project-name aubade --org org.aubade . > /tmp/rep/create.txt 2>&1 || true
+            rm -rf lib test && cp -r /tmp/lib_bak lib && cp -r /tmp/test_bak test && cp /tmp/pubspec_bak pubspec.yaml
+            echo CREATED > /tmp/rep/created.flag
+          fi
+      - name: App (analyse, tests, build Android)
+        run: |
+          cd apps/aubade
+          (flutter pub get && flutter analyze && flutter test) > /tmp/rep/app.txt 2>&1 && echo APP_OK >> /tmp/rep/app.txt || echo APP_FAILED >> /tmp/rep/app.txt
+          (flutter build apk --debug) > /tmp/rep/apk.txt 2>&1 && echo APK_OK >> /tmp/rep/apk.txt || echo APK_FAILED >> /tmp/rep/apk.txt
+      - name: Enregistrer les dossiers de plateforme
+        if: always()
+        run: |
+          git config user.name "aubade-ci"; git config user.email "ci@users.noreply.github.com"
+          if [ -f /tmp/rep/created.flag ]; then
+            git add -A apps/aubade
+            git commit -m "chore: dossiers de plateforme Flutter [skip ci]" || true
+            git push origin HEAD:main || echo PUSH_MAIN_FAILED >> /tmp/rep/create.txt
+          fi
+      - name: Publier le rapport (branche ci-report)
+        if: always()
+        run: |
+          git config user.name "aubade-ci"; git config user.email "ci@users.noreply.github.com"
+          SHA=$(git rev-parse --short HEAD)
+          git checkout --orphan ci-report-tmp
+          git rm -rf . > /dev/null 2>&1 || true
+          cp /tmp/rep/*.txt . 2>/dev/null || true
+          echo "$SHA" > sha.txt; date -u > date.txt
+          git add -A
+          git commit -m "report $SHA"
+          git push -f origin HEAD:ci-report

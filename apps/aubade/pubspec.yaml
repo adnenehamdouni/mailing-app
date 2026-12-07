@@ -1,0 +1,20 @@
+name: aubade
+description: Aubade Mail, client mail libre et local-first (iOS, iPadOS, Android, macOS).
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ^3.4.0
+  flutter: ">=3.22.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  aubade_core:
+    path: ../../packages/aubade_core
+  enough_mail: ^2.1.6
+  flutter_secure_storage: ^9.2.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
+  uses-material-design: true

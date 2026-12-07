@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aubade Mail – maquettes</title>
+<style>
+:root{--indigo:#2B2F77;--dawn:#FF7A59;--sand:#FBF7F2;--ink:#14152B;--mist:#E9E6F2;--r:14px}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 Inter,system-ui,sans-serif;background:#d9d6e6;color:var(--ink);padding:24px}
+h1{font:600 28px Fraunces,Georgia,serif;margin:0 0 4px}p.s{margin:0 0 24px;color:#555}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.dev{background:var(--sand);border:10px solid #111;border-radius:34px;overflow:hidden;position:relative}
+.dev.dark{background:var(--ink);color:#eee}.dev.dark .item{border-color:#2a2c4a}.dev.dark .bar{background:#1d1f3d}
+.phone{width:320px;height:620px}.tablet{width:560px;height:620px;border-radius:24px}.mac{width:880px;height:560px;border-radius:12px;border-width:8px 8px 22px}
+.bar{background:var(--indigo);color:#fff;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between}
+.item{padding:12px 16px;border-bottom:1px solid var(--mist);display:grid;grid-template-columns:36px 1fr auto;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-weight:700;color:var(--indigo)}
+.u b{font-weight:700}.m{color:#777;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.fab{position:absolute;right:16px;bottom:16px;background:var(--dawn);color:#fff;border-radius:999px;padding:12px 18px;font-weight:600}
+.cols{display:grid;height:calc(100% - 48px)}.mac .cols{grid-template-columns:200px 340px 1fr}.tablet .cols{grid-template-columns:240px 1fr}
+.side{background:var(--mist);padding:12px}.dark .side{background:#1a1c38}.side div{padding:8px 10px;border-radius:8px}.side .on{background:#fff;color:var(--indigo);font-weight:600}.dark .side .on{background:#2b2f77;color:#fff}
+.read{padding:20px}.warn{background:#ffe3df;border-left:4px solid #c8352f;padding:8px 10px;border-radius:6px;margin:10px 0;color:#7a1d19}
+.chip{display:inline-block;background:var(--mist);color:var(--indigo);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}
+</style></head><body>
+<h1>Aubade Mail</h1><p class="s">Maquettes : boîte de réception (téléphone clair/sombre), tablette et Mac avec lecteur et alerte d'usurpation. Identité originale.</p>
+<div class="row">
+ <div class="dev phone"><div class="bar"><span>Boîte unifiée</span><span>⟳</span></div>
+  <div class="item u"><div class="av">L</div><div><b>Léa Martin</b><div class="m">Re: Devis site vitrine</div></div><span class="chip">2</span></div>
+  <div class="item u"><div class="av">B</div><div><b>Boulangerie du Clos</b><div class="m">Commande du samedi</div></div><span>📌</span></div>
+  <div class="item"><div class="av">N</div><div>Newsletter Tech<div class="m">Les 10 outils de la semaine</div></div><span class="chip">Promo</span></div>
+  <div class="item"><div class="av">G</div><div>GitHub<div class="m">[aubade] Nouvelle PR #12</div></div></div>
+  <div class="fab">✎ Écrire</div></div>
+ <div class="dev phone dark"><div class="bar"><span>Boîte unifiée</span><span>⟳</span></div>
+  <div class="item u"><div class="av">L</div><div><b>Léa Martin</b><div class="m">Re: Devis site vitrine</div></div><span class="chip">2</span></div>
+  <div class="item"><div class="av">N</div><div>Newsletter Tech<div class="m">Reporté à demain 8 h ⏰</div></div></div>
+  <div class="fab">✎ Écrire</div></div>
+ <div class="dev tablet"><div class="bar"><span>Aubade</span><span>Rechercher ⌕</span></div>
+  <div class="cols"><div class="side"><div class="on">Boîte unifiée</div><div>Épinglés</div><div>Reportés</div><div>Envoi différé</div><div>Archives</div></div>
+  <div class="read"><b>Devis site vitrine</b><p>Léa Martin · 12:04</p><p>Bonjour, voici le devis mis à jour…</p><span class="chip">Reporter</span><span class="chip">Répondre</span></div></div></div>
+</div><br>
+<div class="dev mac"><div class="bar"><span>Aubade Mail</span><span>⌘K Recherche</span></div>
+ <div class="cols"><div class="side"><div class="on">Boîte unifiée</div><div>Épinglés</div><div>Reportés</div><div>Règles</div><div>Modèles</div><div>Pièces jointes</div></div>
+ <div><div class="item u"><div class="av">S</div><div><b>Support Banque</b><div class="m">Action requise sur votre compte</div></div><span>⚠</span></div><div class="item"><div class="av">L</div><div>Léa Martin<div class="m">Re: Devis site vitrine</div></div></div></div>
+ <div class="read"><b>Action requise sur votre compte</b><div class="warn">⚠ Le lien affiche bnp.fr mais mène à evil-login.ru. Le nom affiché contient une adresse d'un autre domaine.</div><p>Cliquez ici pour confirmer…</p><span class="chip">Signaler</span><span class="chip">Corbeille</span></div></div></div>
+</body></html>
