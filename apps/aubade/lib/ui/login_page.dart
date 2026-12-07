@@ -1,7 +1,7 @@
 import 'package:aubade_core/aubade_core.dart';
 import 'package:flutter/material.dart';
 
-import '../data/mail_service.dart';
+import '../app_services.dart';
 import 'inbox_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -36,13 +36,13 @@ class _LoginPageState extends State<LoginPage> {
           email: _email.text.trim(),
           imapHost: _imap.text.trim(),
           smtpHost: _smtp.text.trim());
-      await MailService.instance.saveAccount(a, _pass.text);
-      await MailService.instance.fetchInbox(count: 1); // test de connexion
+      await AppServices.mail.saveAccount(a, _pass.text);
+      await AppServices.mail.fetchInbox(count: 1); // test de connexion
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (_) => const InboxPage()));
     } catch (e) {
-      await MailService.instance.signOut();
+      await AppServices.mail.signOut();
       setState(() => _error = 'Connexion impossible : $e');
     } finally {
       if (mounted) setState(() => _busy = false);
