@@ -1,7 +1,17 @@
 
 ::group::✅ Passing tests
 ✅ le thème Aubade se construit en clair et en sombre
+✅ la boîte regroupe les conversations
+✅ la recherche filtre les fils
+✅ épingler un fil le conserve dans l'état
+✅ reporter un fil le masque
+✅ désabonnement en un clic
+✅ la lecture avertit sur une pièce jointe dangereuse
+✅ anti-erreur : adresse proche d'un destinataire habituel
+✅ envoi différé : file, annulation possible, puis envoi
+✅ envoi programmé : part seulement à l'heure
+✅ épingles et reports survivent à un redémarrage
 ::endgroup::
 
-🎉 1 test passed.
+🎉 11 tests passed.
 TEST_OK
